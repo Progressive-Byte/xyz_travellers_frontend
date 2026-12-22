@@ -60,6 +60,29 @@ export async function registerUser(payload: RegisterPayload): Promise<AuthSucces
   });
 }
 
+export async function requestPasswordReset(email: string): Promise<void> {
+  await apiRequest("/api/v1/auth/forgot-password", {
+    method: "POST",
+    body: { email: email.toLowerCase().trim() },
+  });
+}
+
+export async function resetPassword(payload: { token: string; password: string }): Promise<void> {
+  await apiRequest("/api/v1/auth/reset-password", { method: "POST", body: payload });
+}
+
+export async function deleteAccount(
+  token: string,
+  portal: "guest" | "host",
+  password: string,
+): Promise<void> {
+  await apiRequest(portal === "host" ? "/api/v1/host/me" : "/api/v1/users/me", {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+    body: { password },
+  });
+}
+
 export function persistAuthSession(session: AuthSuccessData) {
   if (!canUseStorage()) {
     return;

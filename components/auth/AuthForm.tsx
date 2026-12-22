@@ -441,6 +441,14 @@ export const AuthForm: React.FC<AuthFormProps> = ({ mode, intent, returnTo }) =>
           {errors.password ? <p className="mt-2 text-[13px] text-red-600">{errors.password}</p> : null}
         </label>
 
+        {!isRegisterMode ? (
+          <div className="text-right">
+            <Link href="/auth/forgot-password" className="text-[13px] font-semibold text-text-primary underline-offset-2 hover:underline">
+              Forgot password?
+            </Link>
+          </div>
+        ) : null}
+
         {isRegisterMode ? (
           <div className="grid gap-4 sm:grid-cols-2">
             <Field

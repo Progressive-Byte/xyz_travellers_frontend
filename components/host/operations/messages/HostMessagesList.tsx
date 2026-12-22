@@ -5,6 +5,7 @@ import React from "react";
 import {
   formatHostDateTime,
 } from "@/components/host/operations/hostOperations";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { type HostMessageThreadSummary } from "@/lib/host";
 
 type HostMessagesListProps = {
@@ -28,6 +29,7 @@ export const HostMessagesList: React.FC<HostMessagesListProps> = ({ threads, res
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
+                <UserAvatar name={thread.guestName || "Guest"} photoUrl={thread.guestProfilePhoto} />
                 <p className="text-[16px] font-semibold text-text-primary">
                   {thread.guestName || "Guest conversation"}
                 </p>

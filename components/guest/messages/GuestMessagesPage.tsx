@@ -3,6 +3,7 @@
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import { GuestShell } from "@/components/guest/GuestShell";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
 import {
@@ -102,6 +103,7 @@ export const GuestMessagesPage: React.FC = () => {
       const property = propertyLookup[thread.propertyId];
       return [
         thread.propertyName,
+        thread.hostName,
         property?.propertyTitle ?? "",
         property?.locationLabel ?? "",
         thread.unitName ?? "",
@@ -207,7 +209,9 @@ export const GuestMessagesPage: React.FC = () => {
                   className="block rounded-[22px] border border-border-light bg-card px-4 py-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-text-primary/12 hover:shadow-medium"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="min-w-0">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <UserAvatar name={thread.hostName || "Host"} photoUrl={thread.hostProfilePhoto} />
+                      <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="truncate text-[15px] font-semibold text-text-primary">
                           {thread.propertyName ||
@@ -228,6 +232,7 @@ export const GuestMessagesPage: React.FC = () => {
                           (thread.reservationId ? "Selected unit" : "Pre-booking inquiry")}{" "}
                         · {property?.locationLabel || thread.propertyId}
                       </p>
+                      </div>
                     </div>
                     <span className="text-[12px] text-text-secondary">
                       {formatDateTime(thread.lastMessageAt)}

@@ -5,6 +5,8 @@ import {
   formatHostDateTime,
   getMessageSenderLabel,
 } from "@/components/host/operations/hostOperations";
+import { UserAvatar } from "@/components/ui/UserAvatar";
+import { useAuth } from "@/context/AuthContext";
 import { type HostMessageThreadDetail } from "@/lib/host";
 
 type HostConversationPanelProps = {
@@ -22,16 +24,26 @@ export const HostConversationPanel: React.FC<HostConversationPanelProps> = ({
   onDraftChange,
   onSend,
 }) => {
+  const { user } = useAuth();
+  const hostName = `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim() || "Host";
+
   return (
     <div className="surface-card rounded-panel p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+        <div className="flex items-center gap-4">
+          <UserAvatar
+            name={thread.guestName || "Guest"}
+            photoUrl={thread.guestProfilePhoto}
+            className="h-14 w-14 text-[16px]"
+          />
+          <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-secondary">
             Conversation
           </p>
           <h2 className="mt-3 font-sora text-[24px] font-bold tracking-[-0.04em] text-text-primary">
             {thread.guestName || "Guest thread"}
           </h2>
+          </div>
         </div>
         <span className="rounded-full border border-border-light bg-white px-3 py-1.5 text-[12px] font-semibold text-text-secondary">
           {thread.messages.length} message{thread.messages.length === 1 ? "" : "s"}
@@ -46,8 +58,13 @@ export const HostConversationPanel: React.FC<HostConversationPanelProps> = ({
             return (
               <div
                 key={message.id}
-                className={`flex ${isHostMessage ? "justify-end" : "justify-start"}`}
+                className={`flex items-end gap-2 ${isHostMessage ? "flex-row-reverse" : ""}`}
               >
+                <UserAvatar
+                  name={isHostMessage ? hostName : thread.guestName || "Guest"}
+                  photoUrl={isHostMessage ? thread.hostProfilePhoto : thread.guestProfilePhoto}
+                  className="h-8 w-8 text-[11px]"
+                />
                 <div
                   className={`max-w-[720px] rounded-[24px] px-4 py-4 ${
                     isHostMessage

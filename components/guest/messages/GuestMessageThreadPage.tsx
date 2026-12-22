@@ -3,6 +3,7 @@
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import { GuestShell } from "@/components/guest/GuestShell";
+import { UserAvatar } from "@/components/ui/UserAvatar";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
 import {
@@ -34,7 +35,7 @@ const formatDateTime = (value: string | null) => {
 };
 
 export const GuestMessageThreadPage: React.FC<{ threadId: string }> = ({ threadId }) => {
-  const { token } = useAuth();
+  const { token, user } = useAuth();
   const [thread, setThread] = useState<GuestMessageThreadDetail | null>(null);
   const [propertyLookup, setPropertyLookup] = useState<
     Awaited<ReturnType<typeof getGuestPropertyLookups>>
@@ -225,8 +226,17 @@ export const GuestMessageThreadPage: React.FC<{ threadId: string }> = ({ threadI
                       return (
                         <div
                           key={message.id}
-                          className={`flex ${isGuest ? "justify-end" : "justify-start"}`}
+                          className={`flex items-end gap-2 ${isGuest ? "flex-row-reverse" : ""}`}
                         >
+                          <UserAvatar
+                            name={
+                              isGuest
+                                ? `${user?.firstName ?? ""} ${user?.lastName ?? ""}`.trim() || "You"
+                                : thread.hostName || "Host"
+                            }
+                            photoUrl={isGuest ? thread.guestProfilePhoto : thread.hostProfilePhoto}
+                            className="h-8 w-8 text-[11px]"
+                          />
                           <div
                             className={`max-w-[85%] rounded-[22px] px-4 py-3 shadow-soft ${
                               isGuest
@@ -346,9 +356,12 @@ export const GuestMessageThreadPage: React.FC<{ threadId: string }> = ({ threadI
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-text-secondary">
                       Host
                     </p>
-                    <p className="mt-2 text-[14px] font-semibold text-text-primary">
-                      {thread.hostName || "Host will appear after they reply."}
-                    </p>
+                    <div className="mt-2 flex items-center gap-3">
+                      <UserAvatar name={thread.hostName || "Host"} photoUrl={thread.hostProfilePhoto} />
+                      <p className="text-[14px] font-semibold text-text-primary">
+                        {thread.hostName || "Host will appear after they reply."}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </section>

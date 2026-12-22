@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { DeleteAccountCard } from "@/components/account/DeleteAccountCard";
 import { HostShell } from "@/components/host/HostShell";
 import { HostProfileForm } from "@/components/host/profile/HostProfileForm";
 import { useAuth } from "@/context/AuthContext";
@@ -258,6 +259,7 @@ export const HostProfilePage: React.FC = () => {
           </div>
         </div>
       </div>
+      <DeleteAccountCard portal="host" />
     </HostShell>
   );
 };

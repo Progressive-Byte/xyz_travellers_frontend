@@ -204,6 +204,8 @@ export type GuestMessageThreadSummary = {
   unitName: string | null;
   guestId: string;
   hostName: string;
+  guestProfilePhoto: string;
+  hostProfilePhoto: string;
   lastMessagePreview: string;
   lastMessageAt: string | null;
   guestUnreadCount: number;
@@ -415,6 +417,8 @@ const normalizeGuestMessageThreadSummary = (payload: unknown): GuestMessageThrea
     unitName: asOptionalString(source.unitName ?? source.unit_name),
     guestId: asString(source.guestId ?? source.guest_id),
     hostName: asString(source.hostName ?? source.host_name),
+    guestProfilePhoto: asString(source.guestProfilePhoto ?? source.guest_profile_photo),
+    hostProfilePhoto: asString(source.hostProfilePhoto ?? source.host_profile_photo),
     lastMessagePreview: asString(source.lastMessagePreview ?? source.last_message_preview),
     lastMessageAt: asOptionalString(source.lastMessageAt ?? source.last_message_at),
     guestUnreadCount: asNumber(source.guestUnreadCount ?? source.guest_unread_count) ?? 0,

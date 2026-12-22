@@ -131,6 +131,8 @@ export type HostMessageThreadSummary = {
   unitName: string;
   guestId: string;
   guestName: string;
+  guestProfilePhoto: string;
+  hostProfilePhoto: string;
   lastMessagePreview: string;
   lastMessageAt: string | null;
   hostUnreadCount: number;
@@ -743,6 +745,8 @@ const emptyHostMessageThreadDetail = (): HostMessageThreadDetail => ({
   unitName: "",
   guestId: "",
   guestName: "",
+  guestProfilePhoto: "",
+  hostProfilePhoto: "",
   lastMessagePreview: "",
   lastMessageAt: null,
   hostUnreadCount: 0,
@@ -1032,6 +1036,8 @@ const normalizeHostMessageThreadSummary = (payload: unknown): HostMessageThreadS
     guestName:
       asString(source.guestName ?? source.guest_name) ||
       asString(guestSource.name ?? guestSource.fullName ?? guestSource.full_name),
+    guestProfilePhoto: asString(source.guestProfilePhoto ?? source.guest_profile_photo),
+    hostProfilePhoto: asString(source.hostProfilePhoto ?? source.host_profile_photo),
     lastMessagePreview: asString(
       source.lastMessagePreview ?? source.last_message_preview ?? source.preview,
     ),

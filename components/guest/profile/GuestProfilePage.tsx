@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { DeleteAccountCard } from "@/components/account/DeleteAccountCard";
 import { GuestShell } from "@/components/guest/GuestShell";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
@@ -342,6 +343,7 @@ export const GuestProfilePage: React.FC = () => {
           </div>
         </section>
       </div>
+      <DeleteAccountCard portal="guest" />
     </GuestShell>
   );
 };
