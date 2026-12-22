@@ -22,6 +22,7 @@ type BookingFilterValue =
   | "paid"
   | "completed"
   | "cancelled"
+  | "refunded"
   | "rejected";
 
 const bookingFilters: Array<{ label: string; value: BookingFilterValue }> = [
@@ -31,6 +32,7 @@ const bookingFilters: Array<{ label: string; value: BookingFilterValue }> = [
   { label: "Paid", value: "paid" },
   { label: "Completed", value: "completed" },
   { label: "Cancelled", value: "cancelled" },
+  { label: "Refunded", value: "refunded" },
   { label: "Declined", value: "rejected" },
 ];
 

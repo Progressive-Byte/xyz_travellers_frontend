@@ -228,7 +228,10 @@ export const GuestPaymentsPage: React.FC = () => {
                         {transaction.transactionType || "reservation_payment"}
                       </td>
                       <td className="px-4 py-3.5 align-middle text-[13px] font-semibold text-text-primary">
-                        {formatCurrency(transaction.grossAmount ?? 0, transaction.currency || "BDT")}
+                        {formatCurrency(
+                                (transaction.transactionType === "refund" ? transaction.refundAmount : transaction.grossAmount) ?? 0,
+                                transaction.currency || "BDT",
+                              )}
                       </td>
                       <td className="px-4 py-3.5 align-middle">
                         <span

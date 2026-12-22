@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { GuestShell } from "@/components/guest/GuestShell";
+import { GuestRefundSection } from "@/components/guest/bookings/GuestRefundSection";
 import { GuestBookingStatusPill } from "@/components/guest/bookings/GuestBookingStatusPill";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api";
@@ -144,6 +145,10 @@ export const GuestBookingDetailPage: React.FC<{ bookingId: string }> = ({ bookin
   const settledTransaction = useMemo(
     () =>
       transactions.find((item) => {
+        if (item.transactionType === "refund") {
+          return false;
+        }
+
         const normalizedStatus = item.status.trim().toLowerCase();
         return normalizedStatus === "settled" || normalizedStatus === "paid";
       }) ?? null,
@@ -174,6 +179,7 @@ export const GuestBookingDetailPage: React.FC<{ bookingId: string }> = ({ bookin
         : "",
       booking.cancelledAt ? `Cancelled on ${formatDate(booking.cancelledAt)}` : "",
       booking.completedAt ? `Completed on ${formatDate(booking.completedAt)}` : "",
+      booking.refundedAt ? `Refunded on ${formatDate(booking.refundedAt)}` : "",
     ].filter(Boolean);
   }, [booking, settledTransaction]);
 
@@ -229,7 +235,9 @@ export const GuestBookingDetailPage: React.FC<{ bookingId: string }> = ({ bookin
                         ? "Your booking is confirmed and ready for payment."
                         : booking.status === "paid"
                           ? "Payment is complete and your stay is secured."
-                          : "Keep the stay details, status notes, and payment history in one place."}
+                          : booking.status === "refunded"
+                            ? "This booking was refunded and the stay is no longer reserved."
+                            : "Keep the stay details, status notes, and payment history in one place."}
                   </p>
                 </div>
 
@@ -347,10 +355,12 @@ export const GuestBookingDetailPage: React.FC<{ bookingId: string }> = ({ bookin
                       Payment
                     </p>
                     <h2 className="mt-2 font-sora text-[22px] font-bold tracking-[-0.04em] text-text-primary">
-                      {hasPaidState ? "Payment completed" : "Complete your stay payment"}
+                      {booking.status === "refunded" ? "Payment refunded" : hasPaidState ? "Payment completed" : "Complete your stay payment"}
                     </h2>
                     <p className="mt-2 text-[14px] leading-6 text-text-secondary">
-                      {hasPaidState
+                      {booking.status === "refunded"
+                        ? "Your payment for this booking was returned in full."
+                        : hasPaidState
                         ? "This booking already has a recorded payment and is ready for the rest of your stay journey."
                         : "Your booking is confirmed. Complete the payment step to secure the stay and record the transaction."}
                     </p>
@@ -456,6 +466,15 @@ export const GuestBookingDetailPage: React.FC<{ bookingId: string }> = ({ bookin
                       </Link>
                     </div>
                   </section>
+                ) : null}
+
+                {settledTransaction && token ? (
+                  <GuestRefundSection
+                    token={token}
+                    bookingId={booking.id}
+                    amount={settledTransaction.grossAmount ?? 0}
+                    currency={settledTransaction.currency}
+                  />
                 ) : null}
 
                 {canCancel ? (

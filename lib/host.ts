@@ -52,7 +52,8 @@ export type HostReservationStatus =
   | "paid"
   | "rejected"
   | "cancelled"
-  | "completed";
+  | "completed"
+  | "refunded";
 
 export type HostReservationPricingSnapshot = {
   currency: string;
@@ -86,6 +87,7 @@ export type HostReservation = {
   responseReason: string;
   cancelledAt: string | null;
   completedAt: string | null;
+  refundedAt: string | null;
   statusReason: string;
   pricingSnapshot: HostReservationPricingSnapshot;
 };
@@ -727,6 +729,7 @@ const emptyHostReservation = (): HostReservation => ({
   responseReason: "",
   cancelledAt: null,
   completedAt: null,
+  refundedAt: null,
   statusReason: "",
   pricingSnapshot: emptyHostReservationPricingSnapshot(),
 });
@@ -917,7 +920,8 @@ const normalizeHostReservationStatus = (value: unknown): HostReservationStatus =
     normalized === "paid" ||
     normalized === "rejected" ||
     normalized === "cancelled" ||
-    normalized === "completed"
+    normalized === "completed" ||
+    normalized === "refunded"
   ) {
     return normalized;
   }
@@ -983,6 +987,7 @@ const normalizeHostReservation = (payload: unknown): HostReservation => {
     responseReason: asString(source.responseReason ?? source.response_reason),
     cancelledAt: asOptionalString(source.cancelledAt ?? source.cancelled_at),
     completedAt: asOptionalString(source.completedAt ?? source.completed_at),
+    refundedAt: asOptionalString(source.refundedAt),
     statusReason: asString(source.statusReason ?? source.status_reason),
     pricingSnapshot: normalizeHostReservationPricingSnapshot(
       source.pricingSnapshot ?? source.pricing_snapshot,

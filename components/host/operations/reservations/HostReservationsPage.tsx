@@ -20,6 +20,7 @@ const reservationFilters: Array<{ label: string; value: "all" | HostReservationS
   { label: "Paid", value: "paid" },
   { label: "Completed", value: "completed" },
   { label: "Cancelled", value: "cancelled" },
+  { label: "Refunded", value: "refunded" },
   { label: "Rejected", value: "rejected" },
 ];
 

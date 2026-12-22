@@ -988,7 +988,8 @@ export type AdminBookingStatus =
   | "paid"
   | "rejected"
   | "cancelled"
-  | "completed";
+  | "completed"
+  | "refunded";
 
 export type AdminBookingContact = {
   id: string;
@@ -1030,6 +1031,7 @@ export type AdminBookingTransaction = {
   transactionType: string;
   currency: string;
   grossAmount: number | null;
+  refundAmount: number | null;
   createdAt: string | null;
   processedAt: string | null;
 };
@@ -1066,7 +1068,7 @@ export type AdminBookingFilters = {
 };
 
 export type UpdateAdminBookingStatusPayload = {
-  status: Exclude<AdminBookingStatus, "paid">;
+  status: Exclude<AdminBookingStatus, "paid" | "refunded">;
   reason?: string;
 };
 
@@ -1080,6 +1082,7 @@ const normalizeAdminBookingStatus = (value: unknown): AdminBookingStatus => {
     case "rejected":
     case "cancelled":
     case "completed":
+    case "refunded":
       return normalized;
     case "accepted":
       return "confirmed";
@@ -1151,6 +1154,7 @@ const normalizeAdminBookingTransaction = (payload: unknown): AdminBookingTransac
     transactionType: asString(source.transactionType ?? source.transaction_type),
     currency: asString(source.currency) || "BDT",
     grossAmount: asNumber(source.grossAmount ?? source.gross_amount ?? source.totalPayable),
+    refundAmount: asNumber(source.refundAmount),
     createdAt: asOptionalString(source.createdAt ?? source.created_at),
     processedAt: asOptionalString(source.processedAt ?? source.processed_at),
   };

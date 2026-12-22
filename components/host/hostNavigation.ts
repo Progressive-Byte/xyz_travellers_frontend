@@ -8,7 +8,8 @@ export type HostNavIcon =
   | "businesses"
   | "verification"
   | "profile"
-  | "payouts";
+  | "payouts"
+  | "refunds";
 
 export type HostNavGroupKey = "Main" | "Operations" | "Setup";
 
@@ -69,6 +70,14 @@ export const hostNavigationItems: HostNavItem[] = [
     group: "Operations",
     isLive: true,
     description: "Track revenue, commissions, and payout history.",
+  },
+  {
+    label: "Refunds",
+    href: "/host/refunds",
+    icon: "refunds",
+    group: "Operations",
+    isLive: true,
+    description: "Return money to guests and confirm it so the refund can be completed.",
   },
   {
     label: "Host Profile",

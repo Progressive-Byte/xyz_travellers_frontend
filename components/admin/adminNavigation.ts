@@ -5,7 +5,8 @@ export type AdminNavIcon =
   | "bookings"
   | "homepage"
   | "destinations"
-  | "commission";
+  | "commission"
+  | "refunds";
 export type AdminNavGroupKey = "Main";
 
 export type AdminNavItem = {
@@ -44,6 +45,13 @@ export const adminNavigationItems: AdminNavItem[] = [
     icon: "bookings",
     group: "Main",
     description: "Coordinate the guest booking lifecycle, review host and guest contact details, and update booking statuses.",
+  },
+  {
+    label: "Refunds",
+    href: "/admin/refunds",
+    icon: "refunds",
+    group: "Main",
+    description: "Verify refunds returned by hosts and close or decline guest refund requests.",
   },
   {
     label: "Homepage Curation",

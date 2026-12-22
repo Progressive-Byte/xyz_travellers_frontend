@@ -286,7 +286,10 @@ export const GuestDashboardPage: React.FC = () => {
                               </p>
                             </div>
                             <span className="text-[14px] font-semibold text-text-primary">
-                              {formatCurrency(transaction.grossAmount ?? 0, transaction.currency)}
+                              {formatCurrency(
+                                (transaction.transactionType === "refund" ? transaction.refundAmount : transaction.grossAmount) ?? 0,
+                                transaction.currency || "BDT",
+                              )}
                             </span>
                           </div>
                         </div>

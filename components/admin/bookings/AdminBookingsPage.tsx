@@ -21,6 +21,7 @@ const bookingFilters: Array<{ label: string; value: BookingFilterValue }> = [
   { label: "Paid", value: "paid" },
   { label: "Completed", value: "completed" },
   { label: "Cancelled", value: "cancelled" },
+  { label: "Refunded", value: "refunded" },
   { label: "Rejected", value: "rejected" },
 ];
 
@@ -65,6 +66,8 @@ const getStatusLabel = (status: AdminBookingStatus) => {
       return "Cancelled";
     case "completed":
       return "Completed";
+    case "refunded":
+      return "Refunded";
     default:
       return "Status";
   }
@@ -82,6 +85,8 @@ const getStatusClasses = (status: AdminBookingStatus) => {
       return "border-[rgba(35,181,128,0.24)] bg-[rgba(35,181,128,0.12)] text-[rgb(35,92,69)]";
     case "rejected":
       return "border-[rgba(180,35,24,0.22)] bg-[rgba(180,35,24,0.1)] text-[var(--color-danger,#b42318)]";
+    case "refunded":
+      return "border-[rgba(120,87,190,0.24)] bg-[rgba(120,87,190,0.1)] text-[rgb(84,56,145)]";
     case "cancelled":
       return "border-border bg-surface text-text-secondary";
     case "completed":

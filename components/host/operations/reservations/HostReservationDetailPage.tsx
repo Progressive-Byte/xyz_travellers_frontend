@@ -289,6 +289,7 @@ export const HostReservationDetailPage: React.FC<HostReservationDetailPageProps>
               <DetailCard label="Responded at" value={formatHostDateTime(reservation.respondedAt)} />
               <DetailCard label="Cancelled at" value={formatHostDateTime(reservation.cancelledAt)} />
               <DetailCard label="Completed at" value={formatHostDateTime(reservation.completedAt)} />
+              <DetailCard label="Refunded at" value={formatHostDateTime(reservation.refundedAt)} />
             </div>
 
             {reservation.responseReason || reservation.statusReason ? (

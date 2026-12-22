@@ -10,6 +10,7 @@ const statusClassNameMap: Record<GuestBookingStatus, string> = {
   paid: "border-[rgba(35,181,128,0.24)] bg-[rgba(35,181,128,0.12)] text-[var(--color-success,#18794e)]",
   rejected: "border-[rgba(180,35,24,0.22)] bg-[rgba(180,35,24,0.1)] text-[var(--color-danger,#b42318)]",
   cancelled: "border-border bg-surface text-text-secondary",
+  refunded: "border-[rgba(120,87,190,0.24)] bg-[rgba(120,87,190,0.1)] text-[rgb(84,56,145)]",
   completed: "border-[rgba(57,115,230,0.24)] bg-[rgba(57,115,230,0.1)] text-[rgba(44,79,152,1)]",
 };
 
@@ -28,6 +29,8 @@ export const getGuestBookingStatusLabel = (status: GuestBookingStatus) => {
       return "Cancelled";
     case "completed":
       return "Completed";
+    case "refunded":
+      return "Refunded";
     default:
       return "Status";
   }

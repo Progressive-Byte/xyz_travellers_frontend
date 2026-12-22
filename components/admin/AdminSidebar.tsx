@@ -63,6 +63,13 @@ const AdminNavIconMark: React.FC<{ icon: AdminNavIcon; isActive: boolean }> = ({
           <circle cx="12" cy="10" r="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
+    case "refunds":
+      return (
+        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8">
+          <path d="M9 14 4 9l5-5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
     case "commission":
       return (
         <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.8">

@@ -58,7 +58,8 @@ export type GuestBookingStatus =
   | "paid"
   | "rejected"
   | "cancelled"
-  | "completed";
+  | "completed"
+  | "refunded";
 
 export type GuestDashboardUpcomingBooking = {
   id: string;
@@ -80,6 +81,7 @@ export type GuestTransaction = {
   status: string;
   currency: string;
   grossAmount: number | null;
+  refundAmount: number | null;
   netAmount: number | null;
   createdAt: string | null;
   processedAt: string | null;
@@ -136,6 +138,7 @@ export type GuestBooking = {
   responseReason: string;
   cancelledAt: string | null;
   completedAt: string | null;
+  refundedAt: string | null;
   statusReason: string;
   specialRequests: string;
   couponCode: string;
@@ -333,6 +336,7 @@ const normalizeGuestBookingStatus = (value: unknown): GuestBookingStatus => {
     case "rejected":
     case "cancelled":
     case "completed":
+    case "refunded":
       return normalized;
     case "accepted":
       return "confirmed";
@@ -353,6 +357,7 @@ const normalizeGuestTransaction = (payload: unknown): GuestTransaction => {
     status: asString(source.status),
     currency: asString(source.currency) || "BDT",
     grossAmount: asNumber(source.grossAmount ?? source.totalPayable ?? source.subtotal),
+    refundAmount: asNumber(source.refundAmount),
     netAmount: asNumber(source.netAmount),
     createdAt: asOptionalString(source.createdAt),
     processedAt: asOptionalString(source.processedAt),
@@ -547,6 +552,7 @@ const normalizeGuestBooking = (payload: unknown): GuestBooking => {
     responseReason: asString(source.responseReason),
     cancelledAt: asOptionalString(source.cancelledAt),
     completedAt: asOptionalString(source.completedAt),
+    refundedAt: asOptionalString(source.refundedAt),
     statusReason: asString(source.statusReason),
     specialRequests: asString(source.specialRequests),
     couponCode: asString(source.couponCode),

@@ -83,6 +83,8 @@ export const getReservationStatusLabel = (status: HostReservationStatus) => {
       return "Cancelled";
     case "completed":
       return "Completed";
+    case "refunded":
+      return "Refunded";
     default:
       return "Status unavailable";
   }
@@ -102,6 +104,8 @@ export const getReservationStatusClasses = (status: HostReservationStatus) => {
       return "bg-[rgba(184,82,82,0.12)] text-[rgb(140,50,50)]";
     case "cancelled":
       return "bg-[rgba(154,126,72,0.13)] text-[rgb(120,91,41)]";
+    case "refunded":
+      return "bg-[rgba(120,87,190,0.1)] text-[rgb(84,56,145)]";
     case "completed":
       return "bg-[rgba(54,96,150,0.14)] text-[rgb(44,78,123)]";
     default:
