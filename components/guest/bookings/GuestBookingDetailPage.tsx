@@ -367,7 +367,9 @@ export const GuestBookingDetailPage: React.FC<{ bookingId: string }> = ({ bookin
 
                     <div className="mt-4 space-y-3">
                       <div className="flex items-center justify-between gap-3 rounded-[18px] border border-border bg-card px-4 py-3">
-                        <span className="text-[14px] text-text-secondary">Amount due</span>
+                        <span className="text-[14px] text-text-secondary">
+                          {hasPaidState ? "Amount paid" : "Amount due"}
+                        </span>
                         <span className="text-[15px] font-semibold text-text-primary">
                           {formatCurrency(
                             checkoutPreview?.totalPayable ?? totalPrice,
