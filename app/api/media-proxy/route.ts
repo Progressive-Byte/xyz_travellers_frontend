@@ -24,10 +24,22 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ message: "Invalid media source." }, { status: 400 });
   }
 
-  const upstream = await fetch(src, {
+  let upstream = await fetch(src, {
     method: "GET",
     cache: "no-store",
   });
+
+  // Dev only: the local API shares the live database but not its uploaded files.
+  if (process.env.NODE_ENV === "development" && upstream.status === 404) {
+    const { pathname, search } = new URL(src);
+
+    if (pathname.startsWith("/uploads/property-media/")) {
+      upstream = await fetch(`${DEFAULT_API_BASE_URL}${pathname}${search}`, {
+        method: "GET",
+        cache: "no-store",
+      });
+    }
+  }
 
   if (!upstream.ok || !upstream.body) {
     return NextResponse.json({ message: "Unable to load media." }, { status: upstream.status || 502 });
